@@ -1,0 +1,9 @@
+test_class_balance (test_telemetry.DataTests.test_class_balance) ... ok
+test_normalization (test_telemetry.DataTests.test_normalization) ... ok
+test_repeatability (test_telemetry.DataTests.test_repeatability) ... ok
+test_shapes (test_telemetry.DataTests.test_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.094s
+
+OK
