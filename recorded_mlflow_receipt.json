@@ -1,0 +1,23 @@
+{
+  "name": "telemetry_clean_and_perturbed",
+  "run_id": "9122e9efa02349b9b8232e63b3631d54",
+  "status": "FINISHED",
+  "params": {
+    "dataset": "synthetic",
+    "holdout_windows": "300",
+    "model": "PyTorch 1D CNN",
+    "epochs": "14",
+    "train_windows": "1200"
+  },
+  "metrics": {
+    "accuracy_drop_pp": 16.333333333333332,
+    "perturbed_macro_f1": 0.7925080374559265,
+    "clean_accuracy": 0.9533333333333334,
+    "perturbed_accuracy": 0.79,
+    "clean_macro_f1": 0.9536834054798082
+  },
+  "verified_artifacts": [
+    "metrics.json",
+    "tests.log"
+  ]
+}

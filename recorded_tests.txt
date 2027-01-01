@@ -1,0 +1,10 @@
+test_disjoint (test_signal.SignalChecks.test_disjoint) ... ok
+test_gradient (test_signal.SignalChecks.test_gradient) ... ok
+test_output_shape (test_signal.SignalChecks.test_output_shape) ... ok
+test_reproducible (test_signal.SignalChecks.test_reproducible) ... ok
+test_shape_balance (test_signal.SignalChecks.test_shape_balance) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.027s
+
+OK

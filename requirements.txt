@@ -1,4 +1,3 @@
-numpy
-scikit-learn
-torch
-# Optional: mlflow
+numpy==2.3.5
+scikit-learn==1.8.0
+# Install a compatible CPU PyTorch build separately; previous run used 2.16.0+cpu.

@@ -1,0 +1,87 @@
+{
+  "dataset": "Synthetic independently generated windows (not semiconductor production telemetry)",
+  "classes": [
+    "normal",
+    "drift",
+    "transient_spike",
+    "oscillation"
+  ],
+  "samples_per_window": 96,
+  "train_windows": 1200,
+  "holdout_windows": 300,
+  "total_windows": 1500,
+  "model": "PyTorch 1D CNN, CPU",
+  "epochs": 14,
+  "training_seeds": [
+    101,
+    42
+  ],
+  "holdout_seed": 202,
+  "clean_holdout": {
+    "accuracy": 0.9533333333333334,
+    "macro_f1": 0.9536834054798082,
+    "confusion_matrix": [
+      [
+        73,
+        2,
+        0,
+        0
+      ],
+      [
+        6,
+        69,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        72,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        72
+      ]
+    ]
+  },
+  "perturbed_holdout": {
+    "accuracy": 0.79,
+    "macro_f1": 0.7925080374559265,
+    "confusion_matrix": [
+      [
+        56,
+        3,
+        16,
+        0
+      ],
+      [
+        9,
+        46,
+        20,
+        0
+      ],
+      [
+        6,
+        0,
+        67,
+        2
+      ],
+      [
+        1,
+        0,
+        6,
+        68
+      ]
+    ]
+  },
+  "perturbation": "Gaussian noise, std 0.25 in raw signal units, and 14 of 96 readings masked per window (14.58%) with training-mean imputation",
+  "majority_baseline_accuracy": 0.25,
+  "accuracy_drop_percentage_points": 16.333333333333332,
+  "initial_training_loss": 1.0770937355359396,
+  "final_training_loss": 0.049720834692319235,
+  "torch_version": "2.16.0+cpu",
+  "limitations": "Controlled synthetic simulation, fixed seeds and one holdout. No real sensor, security attack, edge or cloud performance validation."
+}
