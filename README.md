@@ -18,3 +18,6 @@ Accuracy dropped 16.3 percentage points under controlled corruption. Recorded 5/
 
 ## Limitations
 One controlled synthetic benchmark, no real telemetry, no clinical or customer use, no deployment. Reproduce with compatible CPU PyTorch, investigate drift/spike confusion and benchmark across new seeds before presenting personal results. Earlier results must not be inflated or assumed to generalize.
+
+## Engineering guide
+See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage, and release gates.
