@@ -1,8 +1,8 @@
-# Engineering and reproduction guide
+# Signal generation and evaluation
 
-## Architecture
+## Design
 
-Independent windows → training normalization → 1D CNN → clean / perturbed evaluation.
+Independent seeded window sets → fit normalization on training only → CNN → clean and noisy/masked holdouts. The real sensor benchmark instead uses five environmental features and a scaled logistic regression with official timestamp-disjoint splits. These are different tasks; never transfer accuracy between them.
 
 ## Reproduce
 
@@ -22,9 +22,12 @@ docker build -t portfolio-demo .
 docker run --rm portfolio-demo
 ```
 
-## Release gates
+## Evidence and boundaries
 
-- The workflow runs actual tests and builds the container; check Actions for run status. A checked-in workflow does not establish a passing result.
-- Review dependencies and scan for secrets before publishing.
-- Keep private until the repository owner approves public visibility.
-- This AI-assisted demo is not a production deployment or evidence of independent candidate implementation.
+The archived CNN scores are 95.33% clean and 79.0% corrupted. Existing CI reproduces the two scores. The added archive tests exercise missing splits, timestamp overlap, nonfinite values and a tiny artificial end-to-end pipeline; they do not measure real-data generalization.
+
+## Next validation
+
+Compare multiple random seeds, per-class confusion and noise curves; preserve the test set for final evaluation.
+
+See [CI runs](https://github.com/varunburma01/deep-learning-telemetry-classification/actions) for commit-specific test and container status.

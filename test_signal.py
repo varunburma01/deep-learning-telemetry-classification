@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 import torch
+from test_external_benchmark import ExternalBenchmarkTests
 from train import generate, CNN, LENGTH
 
 class SignalChecks(unittest.TestCase):
