@@ -26,7 +26,15 @@ def load_archive(payload):
             if len(match) != 1:
                 raise ValueError(f'Missing or ambiguous {name}')
             with archive.open(match[0]) as data:
-                rows = list(csv.DictReader(io.TextIOWrapper(data, encoding='utf-8-sig')))
+                reader = csv.reader(io.TextIOWrapper(data, encoding='utf-8-sig'))
+                header = next(reader)
+                rows = []
+                for values in reader:
+                    if len(values) == len(header) + 1 and values[0].isdigit():
+                        values = values[1:]  # UCI files include an unlabeled row ID
+                    if len(values) != len(header):
+                        raise ValueError(f'Unexpected CSV width in {name}')
+                    rows.append(dict(zip(header, values)))
             x = np.asarray([[float(row[f]) for f in FEATURES] for row in rows], dtype=float)
             y = np.asarray([int(row['Occupancy']) for row in rows], dtype=int)
             dates = {row['date'] for row in rows}
