@@ -27,3 +27,5 @@ See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage
 
 ## Development note
 The synthetic CNN and the separate UCI experiment were developed and evaluated with AI assistance. Personal reproduction and extension of the experiments are still review tasks.
+
+Personal reproduction and extension tasks: [contribution record](https://github.com/varunburma01/portfolio-project-roadmap/blob/main/CONTRIBUTIONS.md#telemetry).

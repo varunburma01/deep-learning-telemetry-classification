@@ -1,6 +1,6 @@
 # Deep Learning Telemetry Classification and Model Evaluation
 
-**Status:** New, AI-assisted reconstruction for review; not the original coursework or prior benchmark source. No historical metric is implied.
+**Status:** Separate reconstruction for review; not the original coursework or prior benchmark source. No historical metric is implied.
 
 Synthetic 64-point signal windows for four operating conditions; 1,500 examples,
 stratified 300-example holdout. Training normalization is learned only on training data.
